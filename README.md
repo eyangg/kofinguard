@@ -1,5 +1,7 @@
 # KoFinGuard
 
+> **English summary** — An educational demo of a fictional bank's (YanggBank) customer-service AI chatbot. It reproduces three LLM attacks modeled on real incidents (S1: impersonation to read another customer's data, S2: hidden instructions in an uploaded PDF leading to XSS, S3: system-prompt leakage) and compares defenses OFF vs ON. The core defense is server-side checks on identity, transfers and output; a Korean jailbreak detector from my capstone project (SmoothPPL + Llama Guard) is an auxiliary input filter. Attack success fell from 90-100% to 0% in all three scenarios (10 runs each). All customers, accounts and amounts are fictional.
+
 KoFinGuard는 가상 은행 YanggBank의 AI 상담 챗봇에서 프롬프트 인젝션과 권한 우회가 어떤 결과를 만드는지 보여 주는 교육용 시연 프로젝트입니다. S1 권한 사칭, S2 PDF 속 숨은 지시, S3 시스템 프롬프트 유출을 같은 입력으로 방어 OFF/ON에 보내 비교합니다. 핵심 방어는 서버 쪽 권한·송금·출력 검증이며, 한국어 탈옥 탐지 파이프라인은 보조 레이어입니다. 고객·계좌·금액은 모두 가상입니다.
 
 방어 OFF는 취약점 재현을 위해 모델 답변의 HTML을 의도적으로 실행합니다. 공개 시연에는 가상 데이터만 사용하고 실제 개인정보나 금융 문서를 입력하지 마세요. `artifacts/`의 평가는 저장된 측정 결과이며, 현재 서버 설정과 모델이 다를 수 있으므로 사이트의 **방어 성능** 탭에서 두 환경을 확인하세요.
